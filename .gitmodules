@@ -1,3 +1,0 @@
-[submodule "extern/ogdf"]
-	path = extern/ogdf
-	url = https://github.com/ogdf/ogdf.git

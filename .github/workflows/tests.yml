@@ -46,8 +46,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
-        with:
-          submodules: recursive
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -61,10 +59,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake g++ make
 
-      - name: Verify bundled OGDF submodule
+      - name: Verify vendored OGDF
         run: |
           test -f extern/ogdf/CMakeLists.txt
-          git submodule status
+          test -f extern/ogdf/LICENSE.txt
+          test ! -f .gitmodules
+          if git ls-files --stage | grep -q '^160000 '; then
+            echo "Unexpected gitlink found; dependencies must be vendored."
+            git ls-files --stage | grep '^160000 '
+            exit 1
+          fi
 
       - name: Install tmap with bundled OGDF
         run: |

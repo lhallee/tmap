@@ -169,6 +169,12 @@ pip install ".[dev]"
 pytest -v
 ```
 
+## Vendored OGDF
+
+The OGDF layout dependency is vendored at `extern/ogdf` from
+`ogdf/ogdf@1a40505ac00677a58ab5ce532e1dcc3bd63116e5`. Layout builds use this
+tracked source tree directly and do not require recursive Git submodules.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.

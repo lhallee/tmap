@@ -12,24 +12,14 @@ option(TMAP_BUILD_LAYOUT "Build OGDF-backed layout extension." ON)
 
 if(TMAP_BUILD_LAYOUT)
     # ---------------------------------------------------------------------------
-    # Locate OGDF: prefer bundled submodule, fall back to FetchContent download
+    # Locate vendored OGDF.
     # ---------------------------------------------------------------------------
     set(TMAP_OGDF_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/extern/ogdf")
 
-    if(EXISTS "${TMAP_OGDF_SOURCE_DIR}/CMakeLists.txt")
-        message(STATUS "Building OGDF from bundled source: ${TMAP_OGDF_SOURCE_DIR}")
-    else()
-        message(STATUS "Bundled OGDF not found — downloading via FetchContent...")
-        include(FetchContent)
-        FetchContent_Declare(
-            ogdf
-            GIT_REPOSITORY https://github.com/ogdf/ogdf.git
-            GIT_TAG        403b4df616227f096c42465cf53bdc918a2f63bb
-            GIT_SHALLOW    FALSE
-        )
-        FetchContent_MakeAvailable(ogdf)
-        set(TMAP_OGDF_SOURCE_DIR "${ogdf_SOURCE_DIR}")
+    if(NOT EXISTS "${TMAP_OGDF_SOURCE_DIR}/CMakeLists.txt")
+        message(FATAL_ERROR "Vendored OGDF source is required at extern/ogdf.")
     endif()
+    message(STATUS "Building OGDF from vendored source: ${TMAP_OGDF_SOURCE_DIR}")
 
     # Keep OGDF static and avoid enabling docs by accident.
     set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
